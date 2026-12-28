@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#1b3445" />
+      <stop offset=".48" stop-color="#0c1821" />
+      <stop offset="1" stop-color="#060b0f" />
+    </linearGradient>
+    <radialGradient id="blueGlow" cx=".2" cy=".12" r=".75">
+      <stop stop-color="#4c91b8" stop-opacity=".4" />
+      <stop offset="1" stop-color="#4c91b8" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="orangeGlow" cx=".86" cy=".27" r=".56">
+      <stop stop-color="#ff8238" stop-opacity=".46" />
+      <stop offset=".52" stop-color="#ff7a35" stop-opacity=".12" />
+      <stop offset="1" stop-color="#ff7a35" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ball" cx=".34" cy=".26" r=".84">
+      <stop stop-color="#6b8da3" />
+      <stop offset=".2" stop-color="#3b596d" />
+      <stop offset=".46" stop-color="#1b2c3a" />
+      <stop offset=".72" stop-color="#0a1218" />
+      <stop offset="1" stop-color="#030608" />
+    </radialGradient>
+    <radialGradient id="ballWarm" cx=".9" cy=".38" r=".68">
+      <stop stop-color="#ff9b4a" stop-opacity=".64" />
+      <stop offset=".4" stop-color="#d85b25" stop-opacity=".24" />
+      <stop offset="1" stop-color="#ff6a1f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f3fcff" stop-opacity=".96" />
+      <stop offset=".55" stop-color="#b2d9eb" stop-opacity=".58" />
+      <stop offset="1" stop-color="#75a4be" stop-opacity=".08" />
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#b7e3f7" />
+      <stop offset=".32" stop-color="#5c849a" />
+      <stop offset=".65" stop-color="#233945" />
+      <stop offset=".86" stop-color="#8a5941" />
+      <stop offset="1" stop-color="#ffa055" />
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#0e1820" />
+      <stop offset=".13" stop-color="#4d6a7d" />
+      <stop offset=".3" stop-color="#a1bccd" />
+      <stop offset=".5" stop-color="#405767" />
+      <stop offset=".72" stop-color="#192631" />
+      <stop offset=".89" stop-color="#384653" />
+      <stop offset="1" stop-color="#d2824c" />
+    </linearGradient>
+    <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#7893a5" />
+      <stop offset=".36" stop-color="#e1eff6" />
+      <stop offset=".7" stop-color="#708795" />
+      <stop offset="1" stop-color="#f1a166" />
+    </linearGradient>
+    <linearGradient id="fuse" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#9eb0ba" />
+      <stop offset=".55" stop-color="#e6eef1" />
+      <stop offset="1" stop-color="#d4b69d" />
+    </linearGradient>
+    <linearGradient id="flameOuter" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#ff341b" />
+      <stop offset=".38" stop-color="#ff611d" />
+      <stop offset=".77" stop-color="#ffa92f" />
+      <stop offset="1" stop-color="#ffd75b" />
+    </linearGradient>
+    <linearGradient id="flameMid" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#ff9a1d" />
+      <stop offset=".55" stop-color="#ffd23a" />
+      <stop offset="1" stop-color="#ffeb7d" />
+    </linearGradient>
+    <linearGradient id="flameCore" x1="0" y1="1" x2="0" y2="0">
+      <stop stop-color="#ffe16a" />
+      <stop offset=".55" stop-color="#fff6ba" />
+      <stop offset="1" stop-color="#fffdea" />
+    </linearGradient>
+    <filter id="blur16" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+    <filter id="blur7" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" />
+    </filter>
+    <clipPath id="ballClip">
+      <circle cx="246" cy="304" r="158" />
+    </clipPath>
+    <path id="fusePath" d="M248 155C242 119 285 98 327 112C360 123 368 153 392 151C402 150 407 142 406 131" />
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bg)" />
+  <rect width="512" height="512" fill="url(#blueGlow)" />
+  <rect width="512" height="512" fill="url(#orangeGlow)" />
+  <g fill="none" stroke="#9cc8dc" stroke-opacity=".09" stroke-width="2">
+    <circle cx="250" cy="306" r="222" />
+    <circle cx="250" cy="306" r="184" />
+    <circle cx="250" cy="306" r="238" stroke-dasharray="3 15" />
+  </g>
+
+  <g id="icon-content">
+    <ellipse cx="258" cy="457" rx="136" ry="20" fill="#010305" opacity=".56" filter="url(#blur7)" />
+    <circle class="flame-halo" cx="406" cy="98" r="58" fill="#ff7b22" opacity=".42" filter="url(#blur16)" />
+    <circle cx="246" cy="304" r="158" fill="url(#ball)" />
+    <g clip-path="url(#ballClip)">
+      <circle cx="246" cy="304" r="158" fill="url(#ballWarm)" />
+      <path d="M164 254C180 226 206 207 238 198" fill="none" stroke="url(#shine)" stroke-width="33" stroke-linecap="round" />
+      <ellipse cx="128" cy="303" rx="12" ry="22" transform="rotate(25 128 303)" fill="#d9f0fb" opacity=".85" />
+      <path d="M108 376C132 422 184 453 242 457" fill="none" stroke="#88adc2" stroke-opacity=".28" stroke-width="6" stroke-linecap="round" />
+      <path d="M366 412C379 392 387 370 390 347" fill="none" stroke="#ffad64" stroke-opacity=".28" stroke-width="6" stroke-linecap="round" />
+    </g>
+    <circle cx="246" cy="304" r="158" fill="none" stroke="url(#rim)" stroke-width="5" />
+
+    <ellipse cx="246" cy="229" rx="62" ry="21" fill="#010203" opacity=".68" filter="url(#blur7)" />
+    <path d="M190 154L190 212C190 227 215 236 248 236C281 236 306 227 306 212L306 154Z" fill="url(#cap)" stroke="#050a0e" stroke-width="5" stroke-linejoin="round" />
+    <path d="M207 180L207 217M222 186L222 225M273 186L273 225M288 180L288 217" fill="none" stroke="#04080b" stroke-opacity=".48" stroke-width="3.5" stroke-linecap="round" />
+    <path d="M211 178L211 213M277 187L277 221" fill="none" stroke="#e0f1f9" stroke-opacity=".22" stroke-width="2.8" stroke-linecap="round" />
+    <ellipse cx="248" cy="154" rx="59" ry="21" fill="url(#capTop)" stroke="#050a0e" stroke-width="5" />
+    <path d="M193 154C200 138 227 133 254 134" fill="none" stroke="#f5fcff" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round" />
+    <ellipse cx="248" cy="153" rx="35" ry="11" fill="#020405" stroke="#a0b8c6" stroke-width="2.8" />
+    <ellipse cx="248" cy="154" rx="28" ry="7.5" fill="#010203" opacity=".9" />
+
+    <use href="#fusePath" fill="none" stroke="#050a0e" stroke-width="26" stroke-linecap="round" />
+    <use href="#fusePath" fill="none" stroke="url(#fuse)" stroke-width="17" stroke-linecap="round" />
+    <use href="#fusePath" fill="none" stroke="#1c2a34" stroke-width="17" stroke-dasharray="3.5 13" stroke-opacity=".55" />
+    <use href="#fusePath" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="12" stroke-dasharray="8 12" />
+
+    <g transform="translate(405 141) scale(1.03) translate(-374 -112)">
+      <path d="M374 112C349 109 331 96 333 75C337 80 343 81 345 70C344 57 351 49 357 40C359 51 364 54 367 49C362 40 368 24 376 12C374 27 385 35 387 47C395 42 401 48 399 60C407 58 413 72 409 85C404 102 392 112 374 112Z" fill="url(#flameOuter)" />
+      <path d="M374 112C356 108 343 96 345 81C351 86 358 84 359 72C364 77 366 61 373 49C372 62 383 67 385 79C391 74 397 82 395 93C393 105 384 111 374 112Z" fill="url(#flameMid)" />
+      <path d="M374 112C363 109 356 100 359 90C364 94 366 86 370 81C374 86 378 89 380 97C385 93 385 104 378 109C377 111 376 112 374 112Z" fill="url(#flameCore)" />
+    </g>
+    <circle cx="392" cy="140" r="7" fill="#ffd56a" />
+
+    <circle cx="447" cy="84" r="4" fill="#ffd166" />
+    <circle cx="457" cy="122" r="3" fill="#ffae45" />
+    <circle cx="357" cy="54" r="3.5" fill="#ffe392" />
+    <circle cx="427" cy="45" r="2.6" fill="#ffb64d" />
+    <path d="M435 106L444 97M364 66L356 55" fill="none" stroke="#ffc34f" stroke-width="3.2" stroke-linecap="round" />
+  </g>
+</svg>
