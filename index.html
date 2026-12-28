@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>СкалоБомба — игра для скалодрома</title>
+    <meta
+      name="description"
+      content="СкалоБомба — весёлая игра для скалодрома: передавайте бомбу, называйте ответы по темам и не дайте фитилю догореть. 24 темы, скрытый таймер, офлайн-режим."
+    />
+    <meta name="theme-color" content="#081017" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="СкалоБомба" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="css/fonts.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="js/themes.js" defer></script>
+    <script src="js/engine.js" defer></script>
+    <script src="js/audio.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#controls">Перейти к управлению</a>
+
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__glow ambient__glow--blue"></div>
+      <div class="ambient__glow ambient__glow--warm"></div>
+      <svg class="ambient__topo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z" />
+          <path
+            d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z"
+            transform="translate(506 479) rotate(-7) scale(.86) translate(-506 -479)"
+          />
+          <path
+            d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z"
+            transform="translate(522 468) rotate(5) scale(.73) translate(-506 -479)"
+          />
+          <path
+            d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z"
+            transform="translate(488 498) rotate(-11) scale(.61) translate(-506 -479)"
+          />
+          <path
+            d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z"
+            transform="translate(532 460) rotate(9) scale(.49) translate(-506 -479)"
+          />
+          <path
+            d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z"
+            transform="translate(485 480) rotate(-4) scale(.38) translate(-506 -479)"
+          />
+          <path
+            d="M149 476C128 278 297 119 520 121C759 123 921 271 897 482C874 693 697 847 470 849C257 851 91 688 149 476Z"
+            transform="translate(515 470) rotate(8) scale(.28) translate(-506 -479)"
+          />
+        </g>
+      </svg>
+      <div class="ambient__chalk"></div>
+      <div class="ambient__grain"></div>
+      <div class="ambient__vignette"></div>
+    </div>
+
+    <div class="app" id="app" data-phase="ready">
+      <header class="topbar">
+        <div class="brand" aria-label="СкалоБомба — игра для скалодрома">
+          <svg class="brand__mark" viewBox="0 0 44 44" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoBg" x1="5" y1="3" x2="39" y2="42" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#ffc15b" />
+                <stop offset=".48" stop-color="#ff873a" />
+                <stop offset="1" stop-color="#ff5b29" />
+              </linearGradient>
+              <radialGradient id="logoBall" cx="0" cy="0" r="1" gradientTransform="translate(17 26) rotate(48) scale(18)">
+                <stop stop-color="#405a6c" />
+                <stop offset=".55" stop-color="#0b131a" />
+                <stop offset="1" stop-color="#030608" />
+              </radialGradient>
+            </defs>
+            <rect x="1" y="1" width="42" height="42" rx="13" fill="url(#logoBg)" />
+            <path d="M8.5 8.5 35.5 35.5" stroke="#fff" stroke-opacity=".1" stroke-width="1" />
+            <circle cx="19.5" cy="27" r="10.5" fill="url(#logoBall)" stroke="#071016" stroke-width="1.8" />
+            <path d="M15.3 17.5h8.6c1.6 0 2.7 1.1 2.7 2.6v1.6c0 1.5-1.1 2.6-2.7 2.6h-8.6c-1.5 0-2.6-1.1-2.6-2.6v-1.6c0-1.5 1.1-2.6 2.6-2.6Z" fill="#d5e7ef" stroke="#071016" stroke-width="1.8" />
+            <path d="M19.5 17.5c-.2-4 2.8-6.8 6.2-5.2 3.1 1.4 4.4 5.2 7.1 4.4" fill="none" stroke="#081017" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M33.1 16.2c-1.9-2.1-1.6-5.1-.4-7.2.5 2 1.8 2.3 2.5 1.4.5 2.5 1.6 3.5.7 5.2-.6 1.1-1.9 1.6-2.8.6Z" fill="#fff1a3" stroke="#4b1b07" stroke-width=".8" />
+            <path d="M11.6 29.1c1-4.1 3.8-6.4 7.2-6.8" fill="none" stroke="#b9e3f6" stroke-width="2.1" stroke-linecap="round" opacity=".72" />
+          </svg>
+          <span class="brand__copy">
+            <span class="brand__name">СКАЛО<em>БОМБА</em></span>
+            <span class="brand__tagline">игра для скалодрома</span>
+          </span>
+        </div>
+        <div class="topbar__actions">
+          <button class="top-btn top-btn--icon" id="rulesBtn" type="button" aria-label="Как играть" title="Как играть">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9.5 9.4a2.6 2.6 0 1 1 3.9 2.3c-.9.5-1.4 1-1.4 2" />
+              <circle cx="12" cy="16.9" r=".9" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button class="top-btn" id="settingsBtn" type="button" aria-label="Открыть настройки" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h9M17 7h3M4 17h3M11 17h9M4 12h3M11 12h9" />
+              <circle cx="15" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" />
+              <circle cx="7" cy="12" r="2" />
+            </svg>
+            <span class="top-btn__text">Настройки</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="hud" aria-label="Ход игры">
+        <div class="hud__pill">
+          <span class="hud__label">Раунд</span>
+          <span class="hud__value" id="roundNumber">01</span>
+        </div>
+        <div class="hud__pill hud__pill--players">
+          <span class="hud__pulse" aria-hidden="true"></span>
+          <span class="hud__label">Осталось</span>
+          <span class="hud__value" id="playersRemaining">20</span>
+          <span class="hud__unit" id="playersUnit">игр.</span>
+        </div>
+        <button
+          class="hud__sound"
+          id="quickSoundBtn"
+          type="button"
+          aria-label="Выключить звук"
+          aria-pressed="true"
+          title="Звук включён"
+        >
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z" />
+            <path d="M15.4 9a4.1 4.1 0 0 1 0 6M18.1 6.5a7.6 7.6 0 0 1 0 11" />
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.4l4.6 3.7V5.8L7.4 9.5H4Z" />
+            <path d="m15.5 9.5 5 5M20.5 9.5l-5 5" />
+          </svg>
+        </button>
+      </div>
+
+      <section class="theme-card" id="themeCard" aria-labelledby="themeLabel">
+        <div class="theme-card__head">
+          <span class="theme-card__label" id="themeLabel">
+            <span class="theme-card__pin" aria-hidden="true"></span>
+            Тема раунда
+          </span>
+          <span class="theme-card__deck">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="7" y="4" width="12" height="15" rx="2.5" />
+              <path d="M5 7.5v10A2.5 2.5 0 0 0 7.5 20H16" />
+            </svg>
+            Колода: <span id="deckBadge">24</span>
+          </span>
+        </div>
+        <h1 class="theme-card__text" id="themeText" aria-live="polite">Скалолазное снаряжение</h1>
+      </section>
+
+      <main class="stage" id="stage" aria-label="Бомба с горящим фитилём">
+        <div class="stage__playfield" id="stagePlayfield">
+          <div class="stage__glow" aria-hidden="true"></div>
+          <svg class="bomb-svg" id="bombSvg" viewBox="0 0 460 470" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="bodyGrad" cx="34%" cy="26%" r="82%">
+                <stop offset="0" stop-color="#69879b" />
+                <stop offset=".2" stop-color="#3b5669" />
+                <stop offset=".45" stop-color="#1c2b37" />
+                <stop offset=".7" stop-color="#0c1218" />
+                <stop offset="1" stop-color="#030608" />
+              </radialGradient>
+              <radialGradient id="bodyWarm" cx="86%" cy="38%" r="67%">
+                <stop offset="0" stop-color="#ff9b4a" stop-opacity=".58" />
+                <stop offset=".38" stop-color="#d85b25" stop-opacity=".23" />
+                <stop offset="1" stop-color="#ff6a1f" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="bodyCool" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8bc4df" stop-opacity=".27" />
+                <stop offset=".48" stop-color="#8bc4df" stop-opacity="0" />
+              </linearGradient>
+              <linearGradient id="rimGrad" x1="0" y1="0" x2="1" y2=".35">
+                <stop offset="0" stop-color="#b4e1f5" />
+                <stop offset=".3" stop-color="#5b8197" />
+                <stop offset=".62" stop-color="#223642" />
+                <stop offset=".86" stop-color="#7d533f" />
+                <stop offset="1" stop-color="#ffa055" />
+              </linearGradient>
+              <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f0fbff" stop-opacity=".95" />
+                <stop offset=".5" stop-color="#b9deef" stop-opacity=".58" />
+                <stop offset="1" stop-color="#7aa8c1" stop-opacity=".08" />
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#0e1820" />
+                <stop offset=".12" stop-color="#486274" />
+                <stop offset=".3" stop-color="#9bb5c5" />
+                <stop offset=".5" stop-color="#405767" />
+                <stop offset=".71" stop-color="#1a2732" />
+                <stop offset=".88" stop-color="#33424e" />
+                <stop offset="1" stop-color="#d08049" />
+              </linearGradient>
+              <linearGradient id="capTopGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#718c9d" />
+                <stop offset=".35" stop-color="#dcebf2" />
+                <stop offset=".7" stop-color="#708795" />
+                <stop offset="1" stop-color="#f1a166" />
+              </linearGradient>
+              <radialGradient id="holeGrad" cx="50%" cy="35%" r="72%">
+                <stop offset="0" stop-color="#000" />
+                <stop offset=".7" stop-color="#060b10" />
+                <stop offset="1" stop-color="#263742" />
+              </radialGradient>
+              <linearGradient id="fuseGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#9eb0ba" />
+                <stop offset=".55" stop-color="#e1eaed" />
+                <stop offset="1" stop-color="#cfb39a" />
+              </linearGradient>
+              <linearGradient id="fuseWarm" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffd27a" stop-opacity="0" />
+                <stop offset=".55" stop-color="#ffb347" stop-opacity=".16" />
+                <stop offset="1" stop-color="#ffd067" stop-opacity=".98" />
+              </linearGradient>
+              <linearGradient id="flameOuterGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#ff351c" />
+                <stop offset=".36" stop-color="#ff611d" />
+                <stop offset=".76" stop-color="#ffa72f" />
+                <stop offset="1" stop-color="#ffd353" />
+              </linearGradient>
+              <linearGradient id="flameMidGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#ff9a1d" />
+                <stop offset=".52" stop-color="#ffd038" />
+                <stop offset="1" stop-color="#ffe978" />
+              </linearGradient>
+              <linearGradient id="flameCoreGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stop-color="#ffe26a" />
+                <stop offset=".55" stop-color="#fff5b3" />
+                <stop offset="1" stop-color="#fffde4" />
+              </linearGradient>
+              <filter id="flameBlur" x="-100%" y="-100%" width="300%" height="300%">
+                <feGaussianBlur stdDeviation="16" />
+              </filter>
+              <filter id="smokeBlur" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="4.5" />
+              </filter>
+              <filter id="ballShadow" x="-40%" y="-80%" width="180%" height="260%">
+                <feGaussianBlur stdDeviation="9" />
+              </filter>
+              <filter id="tinyGlow" x="-200%" y="-200%" width="500%" height="500%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <clipPath id="ballClip">
+                <circle cx="222" cy="300" r="164" />
+              </clipPath>
+              <path
+                id="fusePath"
+                d="M222 124C216 94 250 77 288 86C318 93 326 122 350 127C365 130 373 116 374 103"
+              />
+            </defs>
+
+            <g class="bomb-scene">
+              <g class="smoke" aria-hidden="true">
+                <path class="smoke__wisp smoke__wisp--1" d="M371 32C352 4 318 25 296 7C315 34 342 15 362 35" />
+                <path class="smoke__wisp smoke__wisp--2" d="M389 25C402 4 430 24 446 6" />
+                <path class="smoke__wisp smoke__wisp--3" d="M356 53C330 36 308 53 287 40" />
+              </g>
+
+              <g class="bomb-rig">
+                <ellipse cx="228" cy="449" rx="136" ry="20" fill="#010305" opacity=".55" filter="url(#ballShadow)" />
+                <circle cx="222" cy="300" r="164" fill="url(#bodyGrad)" />
+                <g clip-path="url(#ballClip)">
+                  <circle cx="222" cy="300" r="164" fill="url(#bodyCool)" />
+                  <circle cx="222" cy="300" r="164" fill="url(#bodyWarm)" />
+                  <path
+                    d="M143 248C160 224 185 207 213 199"
+                    fill="none"
+                    stroke="url(#shineGrad)"
+                    stroke-width="30"
+                    stroke-linecap="round"
+                  />
+                  <ellipse cx="115" cy="293" rx="12" ry="21" transform="rotate(25 115 293)" fill="#d8effa" opacity=".82" />
+                  <path
+                    d="M78 370C103 425 159 460 222 463"
+                    fill="none"
+                    stroke="#88adc2"
+                    stroke-opacity=".23"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M348 414C360 395 370 372 374 348"
+                    fill="none"
+                    stroke="#ffad64"
+                    stroke-opacity=".22"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <circle cx="222" cy="300" r="164" fill="none" stroke="url(#rimGrad)" stroke-width="4.5" />
+
+                <ellipse cx="222" cy="187" rx="64" ry="21" fill="#010203" opacity=".6" filter="url(#smokeBlur)" />
+                <path
+                  d="M164 122L164 176C164 190 190 199 222 199C254 199 280 190 280 176L280 122Z"
+                  fill="url(#capGrad)"
+                  stroke="#050a0e"
+                  stroke-width="4.2"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M180 144L180 182M194 150L194 189M250 150L250 189M264 144L264 182"
+                  fill="none"
+                  stroke="#04080b"
+                  stroke-opacity=".46"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M184 145L184 180M254 150L254 186"
+                  fill="none"
+                  stroke="#e0f1f9"
+                  stroke-opacity=".2"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="222" cy="122" rx="58" ry="20.5" fill="url(#capTopGrad)" stroke="#050a0e" stroke-width="4" />
+                <path
+                  d="M170 122C176 108 201 103 228 104"
+                  fill="none"
+                  stroke="#f5fcff"
+                  stroke-opacity=".72"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M274 126C276 132 278 138 278 145"
+                  fill="none"
+                  stroke="#ffc184"
+                  stroke-opacity=".58"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <ellipse cx="222" cy="122" rx="34" ry="10.5" fill="url(#holeGrad)" stroke="#9eb5c3" stroke-width="2.4" />
+                <ellipse cx="222" cy="123" rx="28" ry="7.5" fill="#010304" opacity=".82" />
+
+                <g class="fuse-group">
+                  <use href="#fusePath" fill="none" stroke="#050a0e" stroke-width="23" stroke-linecap="round" />
+                  <use href="#fusePath" fill="none" stroke="url(#fuseGrad)" stroke-width="14.5" stroke-linecap="round" />
+                  <use
+                    href="#fusePath"
+                    fill="none"
+                    stroke="#1c2a34"
+                    stroke-width="14.5"
+                    stroke-dasharray="3 12"
+                    stroke-opacity=".52"
+                  />
+                  <use
+                    href="#fusePath"
+                    fill="none"
+                    stroke="#fff"
+                    stroke-opacity=".76"
+                    stroke-width="10.5"
+                    stroke-dasharray="7 11"
+                  />
+                  <use
+                    class="fuse__heat"
+                    href="#fusePath"
+                    fill="none"
+                    stroke="url(#fuseWarm)"
+                    stroke-width="14.5"
+                    stroke-opacity=".7"
+                  />
+                </g>
+
+                <circle class="flame-halo" cx="373" cy="84" r="46" fill="#ff7b22" filter="url(#flameBlur)" opacity=".4" />
+                <g class="flame">
+                  <path
+                    class="flame__outer"
+                    d="M374 112C349 109 331 96 333 75C337 80 343 81 345 70C344 57 351 49 357 40C359 51 364 54 367 49C362 40 368 24 376 12C374 27 385 35 387 47C395 42 401 48 399 60C407 58 413 72 409 85C404 102 392 112 374 112Z"
+                    fill="url(#flameOuterGrad)"
+                  />
+                  <path
+                    class="flame__mid"
+                    d="M374 112C356 108 343 96 345 81C351 86 358 84 359 72C364 77 366 61 373 49C372 62 383 67 385 79C391 74 397 82 395 93C393 105 384 111 374 112Z"
+                    fill="url(#flameMidGrad)"
+                  />
+                  <path
+                    class="flame__core"
+                    d="M374 112C363 109 356 100 359 90C364 94 366 86 370 81C374 86 378 89 380 97C385 93 385 104 378 109C377 111 376 112 374 112Z"
+                    fill="url(#flameCoreGrad)"
+                  />
+                </g>
+                <circle cx="374" cy="104" r="6" fill="#ffd36b" filter="url(#tinyGlow)" />
+
+                <g class="sparks" aria-hidden="true">
+                  <circle class="spark" cx="374" cy="66" r="2.4" fill="#ffd56a" style="--dx: -46px; --dy: -34px; --dur: 1.9s; --delay: -.2s" />
+                  <circle class="spark" cx="384" cy="62" r="1.9" fill="#ffb743" style="--dx: 38px; --dy: -45px; --dur: 2.2s; --delay: -1.3s" />
+                  <circle class="spark" cx="368" cy="82" r="2" fill="#ffe28a" style="--dx: -62px; --dy: 16px; --dur: 1.6s; --delay: -.7s" />
+                  <circle class="spark" cx="392" cy="84" r="1.7" fill="#ff9c32" style="--dx: 54px; --dy: 22px; --dur: 1.8s; --delay: -.4s" />
+                  <circle class="spark" cx="370" cy="48" r="1.8" fill="#ffd166" style="--dx: -26px; --dy: -60px; --dur: 2.4s; --delay: -1.8s" />
+                  <circle class="spark" cx="391" cy="52" r="1.5" fill="#ffe8a3" style="--dx: 28px; --dy: -70px; --dur: 2.1s; --delay: -1.1s" />
+                  <path class="spark" d="M388 70L397 61" fill="none" stroke="#ffc34f" stroke-width="2.2" stroke-linecap="round" style="--dx: 30px; --dy: -28px; --dur: 2.3s; --delay: -1.6s" />
+                  <path class="spark" d="M407 59L412 56" fill="none" stroke="#ff9c3e" stroke-width="2" stroke-linecap="round" style="--dx: 34px; --dy: -30px; --dur: 2.5s; --delay: -.9s" />
+                </g>
+              </g>
+            </g>
+          </svg>
+
+          <div class="blast" id="blast" aria-hidden="true">
+            <div class="blast__rays"></div>
+            <div class="blast__halo"></div>
+            <div class="blast__smoke blast__smoke--1"></div>
+            <div class="blast__smoke blast__smoke--2"></div>
+            <div class="blast__smoke blast__smoke--3"></div>
+            <div class="blast__ring blast__ring--a"></div>
+            <div class="blast__ring blast__ring--b"></div>
+            <div class="blast__core"></div>
+            <div class="blast__debris">
+              <i style="--angle: 8deg; --distance: 182px; --delay: 0s; --size: 11px; --color: #ffd166"></i>
+              <i style="--angle: 29deg; --distance: 150px; --delay: .03s; --size: 7px; --color: #ff8137"></i>
+              <i style="--angle: 51deg; --distance: 196px; --delay: .02s; --size: 9px; --color: #ffb347"></i>
+              <i style="--angle: 72deg; --distance: 138px; --delay: .07s; --size: 6px; --color: #ff5b2a"></i>
+              <i style="--angle: 94deg; --distance: 210px; --delay: 0s; --size: 12px; --color: #ffdc7b"></i>
+              <i style="--angle: 118deg; --distance: 158px; --delay: .05s; --size: 7px; --color: #ff9d41"></i>
+              <i style="--angle: 141deg; --distance: 186px; --delay: .01s; --size: 9px; --color: #ffc45c"></i>
+              <i style="--angle: 163deg; --distance: 140px; --delay: .08s; --size: 6px; --color: #ff6a2e"></i>
+              <i style="--angle: 186deg; --distance: 198px; --delay: .04s; --size: 10px; --color: #ffb44b"></i>
+              <i style="--angle: 209deg; --distance: 152px; --delay: .06s; --size: 7px; --color: #ff7d35"></i>
+              <i style="--angle: 232deg; --distance: 205px; --delay: .01s; --size: 11px; --color: #ffd56f"></i>
+              <i style="--angle: 254deg; --distance: 162px; --delay: .04s; --size: 6px; --color: #ff9f3e"></i>
+              <i style="--angle: 278deg; --distance: 188px; --delay: .02s; --size: 9px; --color: #ff6d2e"></i>
+              <i style="--angle: 301deg; --distance: 144px; --delay: .07s; --size: 7px; --color: #ffd166"></i>
+              <i style="--angle: 324deg; --distance: 206px; --delay: 0s; --size: 12px; --color: #ffae45"></i>
+              <i style="--angle: 347deg; --distance: 166px; --delay: .05s; --size: 8px; --color: #ff5a2a"></i>
+            </div>
+            <div class="blast__word-wrap"><span class="blast__word">БАБАХ!</span></div>
+          </div>
+        </div>
+
+        <div class="status" id="statusPill" role="status" aria-live="polite">
+          <span class="status__indicator" aria-hidden="true"></span>
+          <span id="statusText">Фитиль готов к старту</span>
+        </div>
+      </main>
+
+      <section class="controls" id="controls" aria-label="Управление раундом">
+        <div class="controls__primary">
+          <button class="btn btn--start" id="startBtn" type="button">
+            <span class="btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M8.2 5.4v13.2a.8.8 0 0 0 1.2.7l11-6.6a.8.8 0 0 0 0-1.4l-11-6.6a.8.8 0 0 0-1.2.7Z" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="btn__copy">
+              <span class="btn__kicker" id="startKicker">Запустить раунд</span>
+              <span class="btn__title" id="startLabel">Старт</span>
+            </span>
+          </button>
+          <button class="btn btn--pause" id="pauseBtn" type="button" disabled>
+            <span class="btn__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="6.2" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none" />
+                <rect x="13.8" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <span class="btn__title">Пауза</span>
+          </button>
+        </div>
+        <div class="controls__secondary">
+          <button class="btn btn--ghost btn--secondary" id="newRoundBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h3.2c4.8 0 4.8 10 9.6 10H20M17 14l3 3-3 3M4 17h3.2c1.6 0 2.7-1.1 3.5-2.5M20 7h-3.2c-1.6 0-2.7 1.1-3.5 2.5M17 4l3 3-3 3" />
+            </svg>
+            <span>Новый раунд</span>
+          </button>
+          <button class="btn btn--danger btn--secondary btn--eliminate" id="eliminateBtn" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10" cy="8" r="3.5" />
+              <path d="M3.8 19.2c.5-3.3 2.8-5.2 6.2-5.2 1.2 0 2.3.3 3.2.8M17 11v6M14 14h6" />
+            </svg>
+            <span id="eliminateLabel">Игрок выбыл</span>
+          </button>
+        </div>
+        <p class="controls__note" id="controlsNote">Таймер скрыт · взрыв через 15–45 сек в случайный момент</p>
+      </section>
+    </div>
+
+    <div class="screen-flash" aria-hidden="true"></div>
+
+    <!-- Настройки -->
+    <dialog class="overlay-dialog dialog-sheet" id="settingsDialog" aria-labelledby="settingsTitle">
+      <section class="sheet">
+        <div class="sheet__grab" aria-hidden="true"></div>
+        <header class="sheet__header">
+          <div>
+            <p class="eyebrow">Параметры партии</p>
+            <h2 id="settingsTitle">Настройки</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть настройки">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+
+        <div class="sheet__body" id="settingsBody">
+          <section class="setting-group" aria-labelledby="playersSettingTitle">
+            <div class="setting-group__head">
+              <div>
+                <h3 id="playersSettingTitle">Игроков</h3>
+                <p>Столько участников стартует в партии.</p>
+              </div>
+              <div class="stepper" aria-label="Количество игроков">
+                <button class="stepper__btn" id="playersMinus" type="button" aria-label="Уменьшить количество игроков">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12" /></svg>
+                </button>
+                <input
+                  class="stepper__value"
+                  id="playersInput"
+                  type="number"
+                  inputmode="numeric"
+                  min="2"
+                  max="50"
+                  step="1"
+                  value="20"
+                  aria-label="Количество игроков, от 2 до 50"
+                />
+                <button class="stepper__btn" id="playersPlus" type="button" aria-label="Увеличить количество игроков">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12" /></svg>
+                </button>
+              </div>
+            </div>
+            <input class="range" id="playersRange" type="range" min="2" max="50" step="1" value="20" aria-label="Количество игроков" />
+            <div class="range-hints"><span>2</span><span>50</span></div>
+            <p class="setting-hint" id="playersHint">
+              20 игроков → 19 раундов. Изменение количества игроков начинает партию заново.
+            </p>
+          </section>
+
+          <section class="setting-group" aria-labelledby="timeSettingTitle">
+            <div class="setting-group__head">
+              <div>
+                <h3 id="timeSettingTitle">Время взрыва</h3>
+                <p>Случайный момент внутри выбранного диапазона.</p>
+              </div>
+            </div>
+            <div class="time-control">
+              <div class="time-row">
+                <label for="minRange">Минимум</label>
+                <input class="range" id="minRange" type="range" min="15" max="45" step="1" value="15" />
+                <output id="minValue" for="minRange">15 сек</output>
+              </div>
+              <div class="time-row">
+                <label for="maxRange">Максимум</label>
+                <input class="range" id="maxRange" type="range" min="15" max="45" step="1" value="45" />
+                <output id="maxValue" for="maxRange">45 сек</output>
+              </div>
+            </div>
+            <p class="setting-hint" id="timeHint">
+              Последние 10 секунд тиканье ускоряется и становится нерегулярным. Обратный отсчёт не показывается.
+            </p>
+          </section>
+
+          <section class="setting-group" aria-labelledby="feedbackSettingTitle">
+            <h3 id="feedbackSettingTitle">Звук и отклик</h3>
+            <div class="toggle-list">
+              <div class="toggle-row">
+                <div>
+                  <div class="toggle-row__label" id="soundToggleLabel">Звук игры</div>
+                  <div class="toggle-row__desc">Тиканье, взрыв и сигнал победы.</div>
+                </div>
+                <label class="switch" aria-labelledby="soundToggleLabel">
+                  <input id="soundToggle" type="checkbox" role="switch" checked aria-labelledby="soundToggleLabel" />
+                  <span class="switch__track" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="toggle-row" id="vibrationRow">
+                <div>
+                  <div class="toggle-row__label" id="vibrationToggleLabel">Вибрация</div>
+                  <div class="toggle-row__desc">Короткий отклик на взрыве и выбывании.</div>
+                </div>
+                <label class="switch" aria-labelledby="vibrationToggleLabel">
+                  <input id="vibrationToggle" type="checkbox" role="switch" checked aria-labelledby="vibrationToggleLabel" />
+                  <span class="switch__track" aria-hidden="true"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="setting-group setting-group--themes" aria-labelledby="themesSettingTitle">
+            <div class="setting-group__head">
+              <div>
+                <h3 id="themesSettingTitle">Темы раунда</h3>
+                <p>Все 24 базовые темы включены. Свои темы встают в ту же колоду.</p>
+              </div>
+              <span class="count-badge" id="settingsDeckBadge">24 в колоде</span>
+            </div>
+
+            <form class="theme-form" id="addThemeForm" novalidate>
+              <label class="sr-only" for="newThemeInput">Новая тема</label>
+              <input
+                id="newThemeInput"
+                name="theme"
+                type="text"
+                maxlength="80"
+                placeholder="Например: любимые зацепки"
+                autocomplete="off"
+                autocapitalize="sentences"
+                enterkeyhint="done"
+                aria-describedby="themeError"
+              />
+              <button class="theme-form__btn" type="submit">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                <span>Добавить</span>
+              </button>
+            </form>
+            <p class="form-error" id="themeError" role="alert" hidden></p>
+
+            <div class="themes-subhead">
+              <span>Свои темы</span>
+              <span id="customCount">0</span>
+            </div>
+            <ul class="custom-themes" id="customThemesList" aria-label="Добавленные темы"></ul>
+            <p class="empty-note" id="customEmpty">Пока пусто. Добавьте первую тему — она сразу появится в колоде.</p>
+
+            <details class="all-themes" id="allThemesDetails">
+              <summary>
+                <span>Все темы колоды</span>
+                <span class="count-badge count-badge--small" id="allThemesCount">24</span>
+                <svg class="all-themes__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9.5 5 5 5-5" /></svg>
+              </summary>
+              <ol class="all-themes__list" id="allThemesList"></ol>
+            </details>
+          </section>
+
+          <p class="settings-footnote" id="settingsFootnote">
+            Настройки сохраняются на этом устройстве. Игра работает без интернета.
+          </p>
+        </div>
+
+        <footer class="sheet__footer">
+          <button class="btn btn--primary btn--compact" id="settingsDone" type="button">Готово</button>
+        </footer>
+      </section>
+    </dialog>
+
+    <!-- Правила -->
+    <dialog class="overlay-dialog dialog-sheet" id="rulesDialog" aria-labelledby="rulesTitle">
+      <section class="sheet sheet--rules">
+        <div class="sheet__grab" aria-hidden="true"></div>
+        <header class="sheet__header">
+          <div>
+            <p class="eyebrow">Правила за 30 секунд</p>
+            <h2 id="rulesTitle">Как играть</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Закрыть правила">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+        </header>
+        <div class="sheet__body sheet__body--rules">
+          <ol class="rules">
+            <li class="rule-step">
+              <span class="rule-step__num" aria-hidden="true">01</span>
+              <div>
+                <h3>Запустите раунд</h3>
+                <p>Ведущий настраивает число игроков и время, затем нажимает «Старт». На экране появляется тема, а фитиль загорается.</p>
+              </div>
+            </li>
+            <li class="rule-step">
+              <span class="rule-step__num" aria-hidden="true">02</span>
+              <div>
+                <h3>Передавайте бомбу по кругу</h3>
+                <p>У кого бомба — тот называет ответ по теме и передаёт её дальше. Таймер скрыт: никто не знает, когда рванёт. В последней фазе фитиль тикает чаще и быстрее.</p>
+              </div>
+            </li>
+            <li class="rule-step">
+              <span class="rule-step__num" aria-hidden="true">03</span>
+              <div>
+                <h3>Взрыв — игрок выбывает</h3>
+                <p>Когда бомба взорвалась, нажмите «Игрок выбыл». Счётчик уменьшится, а для следующего раунда откроется новая тема.</p>
+              </div>
+            </li>
+            <li class="rule-step">
+              <span class="rule-step__num" aria-hidden="true">04</span>
+              <div>
+                <h3>Последний остаётся победителем</h3>
+                <p>В обычной партии раундов на один меньше, чем игроков: 20 игроков → 19 раундов, 25 игроков → 24 раунда.</p>
+              </div>
+            </li>
+          </ol>
+          <div class="rule-callout">
+            <h3>Почему темы не повторяются</h3>
+            <p>Пока колода не закончилась, каждая тема выпадает ровно один раз. Потом она перемешивается заново; последняя тема не станет первой в новой колоде. Кнопка «Новый раунд» меняет тему, но не уменьшает число игроков.</p>
+          </div>
+          <p class="rules__note">Ведущий может голосом подгонять игроков. Никаких штрафов и автоматического контроля ответов нет.</p>
+        </div>
+        <footer class="sheet__footer">
+          <button class="btn btn--primary btn--compact" type="button" data-close-dialog>Понятно</button>
+        </footer>
+      </section>
+    </dialog>
+
+    <!-- Подтверждение действия -->
+    <dialog class="overlay-dialog dialog-center" id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <section class="confirm-card">
+        <div class="confirm-card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 8.5v5M12 16.8v.2" />
+            <circle cx="12" cy="12" r="9" />
+          </svg>
+        </div>
+        <h2 id="confirmTitle">Начать новый раунд?</h2>
+        <p id="confirmText"></p>
+        <div class="confirm-card__actions">
+          <button class="btn btn--ghost btn--compact" id="confirmCancel" type="button">Отмена</button>
+          <button class="btn btn--primary btn--compact" id="confirmOk" type="button">Подтвердить</button>
+        </div>
+      </section>
+    </dialog>
+
+    <!-- Победитель -->
+    <dialog class="overlay-dialog dialog-center" id="resultDialog" aria-labelledby="resultTitle">
+      <section class="result-card">
+        <div class="result-confetti" aria-hidden="true">
+          <i style="--x: 8%; --delay: -.2s; --dur: 2.8s; --color: #ffad4a"></i>
+          <i style="--x: 18%; --delay: -1.4s; --dur: 3.4s; --color: #b6e1f5"></i>
+          <i style="--x: 29%; --delay: -.8s; --dur: 2.5s; --color: #ff6a32"></i>
+          <i style="--x: 41%; --delay: -2.1s; --dur: 3.8s; --color: #ffe08a"></i>
+          <i style="--x: 54%; --delay: -.5s; --dur: 3s; --color: #ff9550"></i>
+          <i style="--x: 65%; --delay: -1.8s; --dur: 3.5s; --color: #9ed5ed"></i>
+          <i style="--x: 77%; --delay: -1.1s; --dur: 2.7s; --color: #ffd166"></i>
+          <i style="--x: 88%; --delay: -2.5s; --dur: 3.7s; --color: #ff6430"></i>
+          <i style="--x: 94%; --delay: -.9s; --dur: 3.1s; --color: #ffe9ac"></i>
+        </div>
+        <button class="icon-button result-card__close" id="resultClose" type="button" aria-label="Закрыть результат">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <div class="result-medal" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M8 4h8v4.5a4 4 0 0 1-8 0V4Z" />
+            <path d="M8 5.5H5.5v1.2A3 3 0 0 0 8 9.6M16 5.5h2.5v1.2a3 3 0 0 1-2.5 2.9M12 12.5V16M8.5 20h7M10 16h4l.7 4h-5.4l.7-4Z" />
+          </svg>
+        </div>
+        <p class="eyebrow">Игра завершена</p>
+        <h2 id="resultTitle">Победитель определён!</h2>
+        <p class="result-text">Остался последний игрок. Пора выбирать, кто будет ведущим следующей партии.</p>
+        <dl class="result-stats">
+          <div><dd id="resultRounds">19</dd><dt>Раундов</dt></div>
+          <div><dd id="resultPlayers">20</dd><dt>Игроков</dt></div>
+          <div><dd id="resultThemes">24</dd><dt>Тем в колоде</dt></div>
+        </dl>
+        <button class="btn btn--start btn--result" id="playAgainBtn" type="button">
+          <span class="btn__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M8.2 5.4v13.2a.8.8 0 0 0 1.2.7l11-6.6a.8.8 0 0 0 0-1.4l-11-6.6a.8.8 0 0 0-1.2.7Z" fill="currentColor" stroke="none" />
+            </svg>
+          </span>
+          <span class="btn__copy">
+            <span class="btn__kicker">Та же компания</span>
+            <span class="btn__title">Новая игра</span>
+          </span>
+        </button>
+        <button class="btn btn--text" id="resultSettingsBtn" type="button">Изменить настройки</button>
+      </section>
+    </dialog>
+  </body>
+</html>

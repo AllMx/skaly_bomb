@@ -1,0 +1,6 @@
+node_modules/
+.npm-cache/
+.chrome-test-profile/
+chrome-test.png
+*.log
+dist/

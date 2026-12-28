@@ -1,0 +1,23 @@
+{
+  "name": "skalobomba",
+  "version": "1.0.0",
+  "description": "СкалоБомба — офлайн-игра для скалодрома в формате PWA",
+  "private": true,
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "serve:lan": "node tools/serve.cjs 4173 0.0.0.0",
+    "test": "node tests/engine.test.cjs",
+    "test:e2e": "node tests/e2e.cjs",
+    "icons": "node tools/build-icons.cjs"
+  },
+  "keywords": ["climbing", "party-game", "pwa", "offline"],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
